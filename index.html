@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Valeria • girlsandguns.lol</title>
+
+<style>
+    /* ---------- Reset & Base ---------- */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Inter", sans-serif;
+    }
+
+    body {
+        background: #0d0d0f;
+        color: #eaeaea;
+        line-height: 1.6;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 40px 20px;
+        animation: bodyFade 1.3s ease forwards;
+        opacity: 0;
+    }
+
+    @keyframes bodyFade {
+        to { opacity: 1; }
+    }
+
+    a {
+        color: #b78bfa;
+        text-decoration: none;
+        transition: 0.3s ease;
+    }
+
+    a:hover {
+        color: #d9c4ff;
+    }
+
+    /* ---------- Layout ---------- */
+    .container {
+        max-width: 800px;
+        width: 100%;
+        background: rgba(255, 255, 255, 0.03);
+        padding: 40px;
+        border-radius: 18px;
+        backdrop-filter: blur(6px);
+        border: 1px solid rgba(255,255,255,0.07);
+        box-shadow: 0 0 30px rgba(0,0,0,0.4);
+        text-align: center;
+        opacity: 0;
+        animation: fadeSlideUp 1.4s ease forwards;
+        animation-delay: 0.2s;
+    }
+
+    @keyframes fadeSlideUp {
+        0% { opacity: 0; transform: translateY(20px); }
+        100% { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ---------- Glowing Name Box ---------- */
+    .name-box {
+        display: inline-block;
+        padding: 16px 28px;
+        border-radius: 14px;
+        border: 2px solid #7b2ff7aa;
+        margin-bottom: 8px;
+        animation: glowPulse 3.5s ease-in-out infinite;
+        box-shadow: 0 0 18px #7b2ff755, 0 0 35px #b78bfa33 inset;
+    }
+
+    @keyframes glowPulse {
+        0% { box-shadow: 0 0 10px #7b2ff744, 0 0 25px #7b2ff722 inset; border-color: #7b2ff7aa; }
+        50% { box-shadow: 0 0 20px #b78bfa88, 0 0 45px #d7c0ff44 inset; border-color: #b78bfaee; }
+        100% { box-shadow: 0 0 10px #7b2ff744, 0 0 25px #7b2ff722 inset; border-color: #7b2ff7aa; }
+    }
+
+    .name-box h1 {
+        font-size: 3rem;
+        font-weight: 700;
+        letter-spacing: 1px;
+        color: #ffffff;
+        margin: 0;
+    }
+
+    /* ---------- Headers ---------- */
+    h2 {
+        margin-top: 35px;
+        margin-bottom: 12px;
+        font-size: 1.6rem;
+        font-weight: 600;
+        color: #c7b3ff;
+        text-align: left;
+        opacity: 0;
+        animation: fadeIn 1.2s forwards;
+    }
+
+    p {
+        font-size: 1.05rem;
+        opacity: 0;
+        text-align: left;
+        animation: fadeIn 1.4s forwards;
+    }
+
+    @keyframes fadeIn { to { opacity: 1; } }
+
+    /* Stagger reveal */
+    h2:nth-of-type(1) { animation-delay: 0.6s; }
+    p:nth-of-type(1) { animation-delay: 0.8s; }
+    h2:nth-of-type(2) { animation-delay: 1.0s; }
+    p:nth-of-type(2) { animation-delay: 1.2s; }
+
+    /* ---------- Profile Photo ---------- */
+    .profile-photo {
+        width: 180px;
+        height: 180px;
+        border-radius: 50%;
+        overflow: hidden;
+        margin: 25px auto 35px auto;
+        border: 3px solid rgba(255,255,255,0.15);
+        box-shadow: 0 0 20px rgba(0,0,0,0.5);
+        opacity: 0;
+        animation: photoFade 1.2s forwards, float 5s ease-in-out 1.2s infinite;
+    }
+
+    @keyframes photoFade {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes float {
+        0% { transform: translateY(0); }
+        50% { transform: translateY(-8px); }
+        100% { transform: translateY(0); }
+    }
+
+    .profile-photo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    /* ---------- Social Links ---------- */
+    .socials {
+        margin-top: 20px;
+        display: flex;
+        gap: 18px;
+        opacity: 0;
+        animation: fadeIn 1.4s forwards;
+        animation-delay: 1.4s;
+    }
+
+    .socials a {
+        border: 1px solid rgba(255,255,255,0.15);
+        padding: 10px 14px;
+        border-radius: 8px;
+        font-size: 0.95rem;
+        background: rgba(255,255,255,0.04);
+        transition: 0.3s ease;
+    }
+
+    .socials a:hover {
+        background: rgba(255,255,255,0.1);
+        border-color: rgba(255,255,255,0.4);
+        box-shadow: 0 0 10px #b78bfa55;
+        transform: translateY(-2px);
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Glowing Name Box -->
+    <div class="name-box">
+        <h1>Valeria</h1>
+    </div>
+
+    <p style="opacity:0.7; font-size:1.1rem; text-align:center; animation:fadeIn 1.0s forwards; animation-delay:0.4s;">
+        Portfolio
+    </p>
+
+    <!-- Profile Photo Section -->
+    <div class="profile-photo">
+        <img src="https://i.pinimg.com/736x/f0/10/7e/f0107ea349c916355e5b81c54ee9af96.jpg" alt="Profile Photo">
+    </div>
+
+    <h2>About Me</h2>
+    <p>
+        Hi, I'm Valeria — welcome to my corner of the internet.  
+       my little own link to find out more about me I assume. 18!
+        I tend to be a little toxic but i'm definitely a wildcard. <3
+    </p>
+
+    <h2>Contact & Social</h2>
+    <p>You can find me here:</p>
+
+    <div class="socials">
+        <a href="https://snapchat.com/t/dFWArtzZ" target="_blank">Snapchat</a>
+        <a href="https://www.instagram.com/xz7n6?igsh=MWt6cXdmYW1ra2R2aQ%3D%3D&utm_source=qr" target="_blank">Instagram</a>
+        <a href="https://www.roblox.com/users/2311247208/profile" target="_blank">Roblox</a>
+        <a href="https://discord.com/users/1197362533997215789" target="_blank">Discord</a>
+    </div>
+</div>
+
+</body>
+</html>
